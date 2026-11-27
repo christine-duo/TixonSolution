@@ -16,9 +16,7 @@ import {
   UtensilsCrossed,
   UsersRound,
   Workflow,
-  Facebook,
   Linkedin,
-  Instagram,
 } from "lucide-react";
 import { SITE, NAV_SERVICES } from "../data/site";
 
@@ -81,28 +79,28 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.05fr_1.02fr_1.02fr_1.08fr] lg:gap-12">
           <div>
             <Link to="/" className="inline-flex items-center gap-2" aria-label="TixonSolution home">
-              <span className="text-xl font-black tracking-tight text-gray-900">
+              <span className="text-xl font-bold tracking-tight text-black">
                 Tixon<span className="text-green-600">Solution</span>
               </span>
             </Link>
-            <p className="mt-5 max-w-[330px] text-sm font-medium leading-6 text-gray-700">
+            <p className="mt-5 max-w-[330px] text-sm font-normal leading-6 text-black">
               We build custom software and AI-powered solutions that help businesses work smarter, grow faster, and scale with confidence.
             </p>
             <a
               href={`mailto:${SITE.email}`}
-              className="mt-5 inline-flex items-center gap-3 text-sm font-bold text-gray-800 transition-colors hover:text-green-600"
+              className="mt-5 inline-flex items-center gap-3 text-sm font-bold text-black transition-colors hover:text-green-600"
             >
               <span className="text-green-600"><Mail size={17} /></span>
-              {SITE.email}
+              <span className="text-black">{SITE.email}</span>
             </a>
-            <div className="mt-4 flex items-center gap-3 text-sm font-bold text-gray-700">
+            <div className="mt-4 flex items-center gap-3 text-sm font-normal text-black">
               <MapPin size={17} className="text-green-600" />
               Serving clients worldwide
             </div>
           </div>
 
           <div>
-            <h4 className="text-lg font-black text-gray-900">Our Services</h4>
+            <h4 className="text-lg font-bold text-black">Our Services</h4>
             <ul className="mt-6 space-y-4">
               {footerServices.map((item, index) => {
                 const icons = [Bot, Code2, Cloud, Search, Workflow, UsersRound];
@@ -111,7 +109,7 @@ export default function Footer() {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="group flex items-center gap-3 text-sm font-bold text-gray-700 transition-colors hover:text-green-600"
+                      className="group flex items-center gap-3 text-sm font-normal text-black transition-colors hover:text-green-600"
                     >
                       <span className="flex h-6 w-6 items-center justify-center text-green-600">
                         <Icon size={17} />
@@ -125,13 +123,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-lg font-black text-gray-900">Industries We Serve</h4>
+            <h4 className="text-lg font-bold text-black">Industries We Serve</h4>
             <ul className="mt-6 space-y-4">
               {industries.map(({ label, icon: Icon }) => (
                 <li key={label}>
                   <Link
                     to="/#industries"
-                    className="group flex items-center gap-3 text-sm font-bold text-gray-700 transition-colors hover:text-green-600"
+                    className="group flex items-center gap-3 text-sm font-normal text-black transition-colors hover:text-green-600"
                   >
                     <span className="flex h-6 w-6 items-center justify-center text-green-600">
                       <Icon size={17} />
@@ -144,8 +142,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-lg font-black text-gray-900">Start a Project</h4>
-            <p className="mt-6 text-sm font-medium leading-6 text-gray-600">
+            <h4 className="text-lg font-bold text-black">Start a Project</h4>
+            <p className="mt-6 text-sm font-medium leading-6 text-gray-500">
               Add your email to open a project inquiry directly with our team.
             </p>
             <form onSubmit={handleSubscribe} className="mt-5">
@@ -161,30 +159,39 @@ export default function Footer() {
                   setError("");
                 }}
                 placeholder="Enter your email"
-                className="h-12 w-full rounded-lg border border-green-300 bg-white px-4 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                className="h-12 w-full rounded-lg border border-green-300 bg-white px-4 text-sm text-gray-500 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
               />
               <button
                 type="submit"
                 disabled={sending}
-                className="mt-3 h-12 w-full rounded-lg bg-green-600 text-sm font-bold text-white shadow-[0_8px_20px_rgba(22,163,74,.18)] transition hover:bg-green-700"
+                className="mt-3 h-12 w-full rounded-lg bg-green-600 text-sm font-normal text-white shadow-[0_8px_20px_rgba(22,163,74,.18)] transition hover:bg-green-700"
               >
                 {sending ? "Sending..." : "Send Inquiry"}
               </button>
             </form>
             {sent && (
-              <p className="mt-3 text-xs font-semibold text-green-700">Your project inquiry has been sent.</p>
+              <p className="mt-3 text-xs font-normal text-green-700">Your project inquiry has been sent.</p>
             )}
             {error && (
-              <p className="mt-3 text-xs font-semibold text-red-600">{error}</p>
+              <p className="mt-3 text-xs font-normal text-red-600">{error}</p>
             )}
             <div className="mt-5 flex items-center justify-between gap-4">
-              <Link to="/privacy-policy" className="text-[11px] font-medium text-gray-500 hover:text-green-600">
+              <Link to="/privacy-policy" className="text-[11px] font-normal text-black hover:text-green-600">
                 Privacy Policy
               </Link>
               <div className="flex items-center gap-3 text-gray-400">
-                <Facebook size={17} className="hover:text-green-600" />
-                <Linkedin size={17} className="hover:text-green-600" />
-                <Instagram size={17} className="hover:text-green-600" />
+                <a
+                  href="https://www.linkedin.com/company/tixonsolutions/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="TixonSolution on LinkedIn"
+                  className="hover:text-green-600"
+                >
+                  <Linkedin size={17} />
+                </a>
+                <a href={`mailto:${SITE.email}`} aria-label={`Email ${SITE.email}`} className="hover:text-green-600">
+                  <Mail size={17} />
+                </a>
               </div>
             </div>
           </div>
@@ -193,7 +200,7 @@ export default function Footer() {
 
       <div className="border-t border-gray-200 bg-gray-50">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-6 py-5 sm:px-8 lg:px-10">
-          <p className="text-sm font-medium text-gray-600">
+          <p className="text-sm font-normal text-black">
             © {new Date().getFullYear()} TixonSolution. All rights reserved.
           </p>
           <button
